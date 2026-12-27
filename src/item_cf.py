@@ -107,7 +107,7 @@ def recommend_item_cf(
 
     scores: dict[int, float] = defaultdict(float)
 
-    recent_items = item_ids[-recent_n:1]
+    recent_items = item_ids[-recent_n:]
     item_indices = catalog.get_indexer(recent_items)
 
     for item_index in item_indices:
@@ -131,7 +131,7 @@ def recommend_item_cf(
 
     ranked_items = sorted(
         scores,
-        key=lambda key: (-scores[item], item)
+        key=lambda item: (-scores[item], item)
     )
 
     recommendations = ranked_items[:top_k]
