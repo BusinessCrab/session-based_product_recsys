@@ -1,5 +1,6 @@
 from collections import defaultdict
 from typing import Any
+from itertools import groupby
 
 import numpy as np
 import pandas as pd
@@ -107,7 +108,10 @@ def recommend_item_cf(
 
     scores: dict[int, float] = defaultdict(float)
 
-    recent_items = item_ids[-recent_n:]
+    session_items = [
+        item_id for item_id, _ in groupby(item_ids)
+    ]
+    recent_items = session_items[-recent_n:]
     item_indices = catalog.get_indexer(recent_items)
 
     for item_index in item_indices:
